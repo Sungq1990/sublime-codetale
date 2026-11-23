@@ -1,0 +1,13 @@
+{
+	// 小说 txt 文件路径（UTF-8 / GBK / GB18030 / UTF-16 均可自动识别）
+	"novel_path": "",
+
+	// 每页字数
+	"chars_per_page": 60,
+
+	// 启动时是否直接在状态栏显示小说（默认 false：启动后需按一次老板键或翻页键才显示）
+	"show_on_startup": false,
+
+	// 状态栏文字前显示阅读进度（如 "51% │ 第一章 …"）
+	"show_progress": true
+}

@@ -1,0 +1,10 @@
+[
+	// 翻页快捷键：把 "alt+pagedown" / "alt+pageup" 改成任意组合即可。
+	// 鼠标侧键见 Default.sublime-mousemap（button4~9 已默认绑定翻页）。
+	{ "keys": ["f1"], "command": "codetale_help" },
+	{ "keys": ["alt+pagedown"], "command": "codetale_next_page" },
+	{ "keys": ["alt+pageup"], "command": "codetale_prev_page" },
+	{ "keys": ["alt+b"], "command": "codetale_boss_key" },
+	{ "keys": ["alt+c"], "command": "codetale_chapter_list" },
+	{ "keys": ["alt+g"], "command": "codetale_jump_page" }
+]

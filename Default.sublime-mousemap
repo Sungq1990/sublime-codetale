@@ -1,0 +1,10 @@
+[
+	// 鼠标侧键翻页：button4~button9 全覆盖（不同平台/驱动编号可能不同）。
+	// 奇数→下一页，偶数→上一页（已按实测方向调整；方向再反就对调对应两条的 command）。
+	{ "button": "button4", "modifiers": [], "command": "codetale_next_page" },
+	{ "button": "button5", "modifiers": [], "command": "codetale_prev_page" },
+	{ "button": "button6", "modifiers": [], "command": "codetale_next_page" },
+	{ "button": "button7", "modifiers": [], "command": "codetale_prev_page" },
+	{ "button": "button8", "modifiers": [], "command": "codetale_next_page" },
+	{ "button": "button9", "modifiers": [], "command": "codetale_prev_page" }
+]

@@ -1,0 +1,10 @@
+[
+	{ "caption": "CodeTale: 下一页", "command": "codetale_next_page" },
+	{ "caption": "CodeTale: 上一页", "command": "codetale_prev_page" },
+	{ "caption": "CodeTale: 老板键（隐藏/显示小说）", "command": "codetale_boss_key" },
+	{ "caption": "CodeTale: 章节列表", "command": "codetale_chapter_list" },
+	{ "caption": "CodeTale: 页码跳转", "command": "codetale_jump_page" },
+	{ "caption": "CodeTale: 打开设置", "command": "codetale_open_settings" },
+	{ "caption": "CodeTale: 快捷键速查 (F1)", "command": "codetale_help" },
+	{ "caption": "CodeTale: 版本/状态信息", "command": "codetale_info" }
+]
