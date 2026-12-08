@@ -607,8 +607,39 @@ class CodetaleChapterListCommand(sublime_plugin.ApplicationCommand):
         items.extend(ch.title for ch in state.chapters)
         selected = min(state.current_chapter + 1, len(items) - 1)
 
+        def render_preview(idx):
+            """把第 idx 项（idx-1 为章节下标）渲染到状态栏，仅预览，不改任何阅读状态。"""
+            if idx <= 0:
+                refresh_status()  # 取消/进度项：恢复成当前阅读位置
+                return
+            chapter_idx = idx - 1
+            ch = state.chapters[chapter_idx]
+            content = "\n".join(state.lines[ch.start:ch.end])
+            pages = paginate(content, chars_per_page(), ch.title)
+            if not pages:
+                return
+            if chapter_idx == state.current_chapter:
+                # 浏览的正是当前章节：显示真实页码与进度，别退化成该章第 1 页。
+                page = min(state.current_page, len(pages) - 1)
+                percent = progress_percent(state)
+            else:
+                # 浏览其他章节：预览该章首页。
+                page = 0
+                overall = chapter_idx / max(len(state.chapters), 1)
+                percent = int(round(overall * 100))
+            text = pages[page]
+            if get_setting("show_progress", True):
+                text = "{}% │ {}".format(percent, text)
+            view = window.active_view()
+            if view is not None and not state.boss_hidden and state.visible:
+                view.set_status(STATUS_KEY, text)
+
         def on_done(idx):
-            if not idx:  # 取消(-1) 或点了进度项(0)
+            # 只有真正选中（回车/点击）才提交跳转并落盘进度。
+            # 注意：取消/Esc/点空白时 Sublime 传 idx=-1，Python 里 `not -1` 为 False，
+            # 所以这里必须用 `idx <= 0` 才能同时挡住 取消(-1) 和 进度项(0)。
+            if idx <= 0:
+                refresh_status()  # 阅读位置保持不变
                 return
             state.current_chapter = idx - 1
             state.current_page = 0
@@ -616,9 +647,13 @@ class CodetaleChapterListCommand(sublime_plugin.ApplicationCommand):
             save_progress(state)
             refresh_status()
 
+        def on_highlighted(idx):
+            # 上下浏览只预览，不改动 current_chapter/current_page，避免「逛一圈就从头开始」。
+            render_preview(idx)
+
         try:
-            window.show_quick_panel(items, on_done, 0, selected)
-        except TypeError:  # 兼容无 selected_index 参数的旧 API
+            window.show_quick_panel(items, on_done, 0, selected, on_highlighted)
+        except TypeError:  # 兼容无 selected_index / on_highlighted 参数的旧 API
             window.show_quick_panel(items, on_done)
 
 
